@@ -2,8 +2,9 @@
 
 用参数生成图形，用关键帧让它动起来。AstralGraphics 是一款本地运行的视觉素材编辑器，支持浏览器和 Windows 桌面。
 
-**[下载 Windows x64 便携包](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5-win-x64.zip)** · **[下载离线网页版](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5.html)** · [1.1.5 正式版说明](https://github.com/bai00137/AstralGraphics/releases/tag/v1.1.5)
+**[在线体验 AstralGraphics](https://bai00137.github.io/AstralGraphics/)** · **[下载 Windows x64 便携包](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5-win-x64.zip)** · **[下载离线网页版](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5.html)** · [1.1.5 正式版说明](https://github.com/bai00137/AstralGraphics/releases/tag/v1.1.5)
 
+- **在线体验**　打开网页，点击「开始设计」即可使用。在线版和离线版的恢复副本各自独立，切换版本前请先保存 `.astralgraphics` 工程。
 - **Windows**　完整解压 ZIP，让 `WebView2Loader.dll` 与 `AstralGraphics.exe` 保持同级，双击 EXE 启动。便携包未签名，需要 WebView2 运行时。
 - **离线网页**　下载 HTML 后用浏览器打开即可。移动或替换文件前，请先保存工程。
 
