@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>图形手记 · AstralGraphics · Motion Atlas</title>
+  <link rel="stylesheet" href="styles/press.css" /><link
+    rel="stylesheet"
+    href="styles/studio.css"
+  />
+  <link rel="stylesheet" href="styles/motion.css" />
+  <body class="ap">
+    <div id="atlas" class="ap-folio">
+      <header class="ap-bar">
+        <strong><b>✳</b>AstralGraphics</strong
+        ><span class="ap-meta">图形手记　 /　 Generative Studies</span>
+        <div class="preferences">
+          <button class="sound-toggle" aria-label="界面音效" aria-pressed="false"></button>
+          <small id="motionHint"></small
+          ><select class="motion-picker" aria-label="动效强度">
+            <option value="full">完整动效</option>
+            <option value="light">轻量动效</option>
+            <option value="off">关闭动效</option></select
+          ><button class="ap-outline" id="inspect" aria-pressed="false">构造线</button>
+        </div>
+      </header>
+      <main class="ap-spread">
+        <section class="ap-lead">
+          <div class="ap-meta" id="folio"></div>
+          <h1 lang="en"><i>The </i><em>Graphic</em> <span>Atlas</span></h1>
+          <div aria-live="polite">
+            <h2 id="name"></h2>
+            <p id="note"></p>
+          </div>
+        </section>
+        <figure class="ap-art" id="art" title="拖动改变半径，滚轮调整数量"></figure>
+        <div class="ap-controls">
+          <button class="ap-action" id="start">开始设计 <span>⟶</span></button>
+          <div class="pager">
+            <button id="prev" aria-keyshortcuts="ArrowLeft">← 上一图版</button
+            ><span id="count"></span
+            ><button id="next" aria-keyshortcuts="ArrowRight">下一图版 →</button>
+          </div>
+        </div>
+      </main>
+      <nav class="ap-nav" aria-label="图版">
+        <span class="ap-meta">Plates</span>
+        <div id="plates"></div>
+      </nav>
+    </div>
+    <div id="studio" hidden>
+      <header class="top">
+        <strong><b>✳</b>AstralGraphics</strong><button id="back">← 图录</button
+        ><button id="undo" title="撤销 Ctrl Z">↶</button
+        ><button id="redo" title="重做 Ctrl Y">↷</button>
+        <div class="space"></div>
+        <button id="theme" title="切换界面明暗">◐</button><button id="load">打开</button
+        ><button id="save">保存</button><button class="ink" id="output">导出 ↗</button>
+      </header>
+      <div id="workspace">
+        <aside id="left">
+          <div class="tabs" id="tabs">
+            <button>生成器</button><button>图层</button><button>预设</button>
+          </div>
+          <div id="library"></div>
+        </aside>
+        <main id="stage">
+          <div class="bar">
+            <div id="caption"></div>
+            <div class="tabs" id="modes">
+              <button>印刷态</button><button>构造态</button><button>纯净态</button>
+            </div>
+          </div>
+          <div id="viewport">
+            <svg
+              id="board"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-320 -320 640 640"
+              aria-label="设计画布"
+            ></svg>
+          </div>
+          <div class="bar tools">
+            <button id="tree">☰ 目录</button><button id="hand" title="空格拖动画布">平移</button>
+            <div class="space"></div>
+            <button id="minus">−</button><button id="fit" title="适应画布">100%</button
+            ><button id="plus">＋</button>
+            <div class="space"></div>
+            <button id="focus" title="Tab 切换专注模式">专注</button
+            ><button id="panel">参数 ☷</button>
+          </div>
+        </main>
+        <aside id="right">
+          <div class="bar">
+            <h2>参数设置</h2>
+            <button id="reset">↺ 重置</button>
+          </div>
+          <div id="params"></div>
+          <button id="preset" class="outline">保存预设　＋</button>
+        </aside>
+      </div>
+      <footer>
+        <button class="sound-toggle" aria-label="界面音效" aria-pressed="false"></button>
+        <select class="motion-picker" aria-label="动效强度">
+          <option value="full">完整动效</option>
+          <option value="light">轻量动效</option>
+          <option value="off">关闭动效</option>
+        </select>
+        <span id="status" role="status"></span>
+        <div class="space"></div>
+        <label
+          >画布
+          <select id="bg">
+            <option>纸面</option>
+            <option>透明</option>
+            <option>浅色</option>
+            <option>深色</option>
+          </select></label
+        ><span>1600 × 1600 px</span>
+      </footer>
+    </div>
+    <input type="file" hidden id="json" accept=".json" /><input
+      type="file"
+      hidden
+      id="vector"
+      accept=".svg"
+    />
+    <dialog id="export">
+      <div class="bar">
+        <h2>导出素材</h2>
+        <button id="closeExport">关闭 ×</button>
+      </div>
+      <div class="check"><img id="preview" alt="透明背景预览" /></div>
+      <label
+        >文件格式<select id="format">
+          <option>SVG</option>
+          <option>PNG</option>
+          <option>JSON</option>
+        </select></label
+      >
+      <div id="size">
+        <label>宽度 px<input type="number" id="width" min="1" max="8192" value="1600" /></label
+        ><label>高度 px<input type="number" id="height" min="1" max="8192" value="1600" /></label
+        ><label
+          >倍率<select id="scale">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select></label
+        >
+      </div>
+      <p id="result"></p>
+      <button class="ink" id="download">下载文件 ↓</button>
+    </dialog>
+    <script src="scripts/geometry.js"></script>
+    <script src="scripts/sound.js"></script>
+    <script src="scripts/motion.js"></script>
+    <script src="scripts/studio.js"></script>
+  </body>
+</html>

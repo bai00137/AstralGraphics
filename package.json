@@ -1,0 +1,41 @@
+{
+  "name": "astralgraphics",
+  "version": "1.1.5",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "qa:regression": "pnpm build:offline && node scripts/check-regression.mjs",
+    "qa:matrix": "pnpm build:offline && node scripts/check-matrix.mjs",
+    "qa:compat": "pnpm build:offline && node scripts/check-compat.mjs",
+    "qa:animation": "pnpm build:offline && node scripts/benchmark-animation.mjs",
+    "qa:benchmark": "pnpm build:offline && node scripts/benchmark.mjs",
+    "build:desktop": "pnpm build && pnpm --filter @astral/desktop build",
+    "test:desktop": "pnpm build && pnpm --filter @astral/desktop test",
+    "dev": "pnpm --filter @astral/web dev",
+    "build": "pnpm --filter @astral/web build",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "build:offline": "pnpm build && node scripts/build-offline.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.5.0",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.49.0",
+    "vitest": "^4.0.0",
+    "vue": "^3.5.0",
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^3.2.0"
+  }
+}

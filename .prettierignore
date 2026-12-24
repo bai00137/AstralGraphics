@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+coverage
+prototypes/v001-atlas/
+apps/desktop/src-tauri/gen
+apps/desktop/src-tauri/target

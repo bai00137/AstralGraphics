@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图形手记 · AstralGraphics</title>
+<style>
+.ap{
+ --paper:#eff1ef;--ink:#22282b;--muted:#526069;--blue:#3a5bc2;--azure:#4c92d4;--line:#22282b38;--white:#ffffff;
+ --display:"Bodoni MT",Didot,Georgia,serif;--title:"Noto Serif SC",STSong,SimSun,serif;
+ --data:Consolas,monospace;--body:"Segoe UI","Microsoft YaHei UI",sans-serif;
+ background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0
+}
+.ap *{box-sizing:border-box}
+.ap-meta{font:12px/1.5 var(--data);letter-spacing:.1em;font-variant-numeric:tabular-nums;text-transform:uppercase;color:var(--muted)}
+.ap :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.ap :is(.ap-action,.ap-outline,.ap-row){font:inherit;cursor:pointer;border-radius:0;min-height:44px;transition:color .18s,background .18s}
+.ap-action,.ap-outline{padding:10px 22px;border:1px solid var(--ink);background:var(--ink);color:white}
+.ap-outline{background:transparent;color:var(--ink)}
+.ap :is(.ap-action,.ap-outline):is(:hover,:focus-visible,[aria-pressed=true]){background:var(--blue);color:white;border-color:var(--blue)}
+.ap-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 14px;text-align:left;width:100%;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ap-row:hover,.ap-row[aria-current=true]{color:var(--blue);background:#3a5bc20b}
+.ap-row[aria-current=true]{box-shadow:inset 3px 0 var(--blue)}
+.ap-reading{max-width:38em;line-height:1.8;overflow-wrap:anywhere}
+.ap-folio{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 5vw;background:radial-gradient(ellipse at 26% 24%,#ffffffcf,transparent 65%),linear-gradient(112deg,transparent 64%,#dce2df 115%);isolation:isolate}
+.ap-folio:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23a)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");opacity:.095}
+.ap-bar,.ap-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.ap-bar{border-bottom:1px solid var(--line)}
+.ap-nav{border-top:1px solid var(--line)}
+.ap-nav button{background:none;color:var(--muted);font:15px var(--body);padding:0 12px;min-height:44px;border:none;border-top:3px solid transparent;cursor:pointer}
+.ap-nav button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:bold}
+.ap-nav button:hover{color:var(--blue)}
+.ap-spread{display:grid;grid-template-columns:40% 60%;align-items:center;max-width:1600px;width:100%;margin:auto}
+.ap-lead{padding:32px 0 16px 3vw;z-index:1}
+.ap-lead h1{font:400 clamp(58px,8.6vw,158px)/.81 var(--display);letter-spacing:-.075em;margin:24px 0 32px}
+.ap-lead i{display:block;font-size:.51em;letter-spacing:-.045em;color:var(--blue);margin-bottom:.18em}
+.ap-lead h1 span{display:block;margin-left:.52em}
+.ap-lead h2{font:400 26px var(--title);letter-spacing:.22em;margin:0}
+.ap-lead p{font-size:15px;color:var(--muted);max-width:23em;margin:16px 0}
+.ap-controls{padding:0 0 32px 3vw;align-self:start}
+.ap-art{grid-column:2;grid-row:1/3;margin:0;min-width:0}
+.ap-art svg{display:block;width:100%;max-height:80svh;min-height:360px}
+.ap-art .solid,.ap-art .guide{transition:opacity .48s}
+.ap-art .guide{opacity:0}
+.ap-art.inspect .guide{opacity:1}
+.ap-art.inspect .solid{opacity:.14}
+@media(min-width:761px){
+ .ap-spread{grid-template-rows:1fr auto auto 1fr}
+ .ap-lead{grid-row:2}.ap-controls{grid-row:3}.ap-art{grid-row:1/5}
+}
+@media(max-width:760px){
+ .ap-art .guide text{font-size:30px;stroke:var(--paper);stroke-width:6px;paint-order:stroke}
+ .ap-art .guide text:first-child{transform:translateX(-30px)}
+ .ap-art .guide circle{stroke-width:5px}
+ .ap-spread{display:flex;flex-direction:column;align-items:stretch}
+ .ap-lead,.ap-controls{padding:20px 0 0}
+ .ap-lead h1{font-size:clamp(48px,12vw,80px);margin:16px 0}
+ .ap-lead h1 span,.ap-lead i{display:inline;margin:0}
+ .ap-lead h2{font-size:21px}.ap-lead p{margin:8px 0}
+ .ap-art svg{max-height:49svh;min-height:0;aspect-ratio:740/640}
+ .ap-art .fine,.ap-bar .ap-meta,.ap-nav>.ap-meta{display:none}
+ .ap-controls{padding:0 0 20px;width:100%}.ap-controls button{width:100%}
+ .ap-nav{justify-content:center;padding:8px 0}.ap-bar{padding:10px 0}
+}
+@media(prefers-reduced-motion:reduce){.ap *{transition:none!important;animation:none!important}}
+
+.ap-bar strong{font:bold 22px var(--display)}strong b{color:var(--blue);margin-right:12px}
+.ap-lead h1{font-size:clamp(60px,min(8.6vw,15vh),152px);line-height:1.02;letter-spacing:-.055em}
+.ap-lead i{line-height:.8;margin-bottom:.04em}.ap-lead p{max-width:21em;min-height:3.2em}
+.ap-action{display:flex;justify-content:space-between;align-items:center;gap:60px}
+.ap-action span{font:24px Georgia}
+.ap-art svg{max-height:78svh}
+.ap-art .guide{pointer-events:none}
+@media(max-width:760px){.ap-lead h1{font-size:11vw}.ap-lead p{min-height:0}.ap-nav button{font-size:14px;padding:0 6px}.ap-art svg{max-height:46svh}.ap-bar strong{font-size:18px}.ap-outline{padding:8px 12px}.ap-lead h1 i{margin-right:.18em}}
+</style>
+<body class="ap"><div class="ap-folio">
+<header class="ap-bar"><strong><b>✳</b>AstralGraphics</strong><span class="ap-meta">图形手记　 /　 Generative Studies</span><button class="ap-outline" id="mode" aria-pressed="false" aria-controls="art note">构造线</button></header>
+<main class="ap-spread"><section class="ap-lead"><div class="ap-meta" id="folio"></div>
+<h1 lang="en"><i>The </i>Graphic <span>Atlas</span></h1>
+<div aria-live="polite"><h2 id="title"></h2><p id="note"></p></div></section>
+<figure class="ap-art" id="art" aria-hidden="true"></figure>
+<div class="ap-controls"><button class="ap-action" id="next">下一图版<span>⟶</span></button></div></main>
+<nav class="ap-nav" aria-label="图版"><span class="ap-meta">Plates</span><div><button>01　环形排列</button><button>02　波浪</button><button>03　等高线</button></div><span id="count" class="ap-meta"></span></nav></div>
+<script>
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')]
+const pages=[
+['环形排列','Radial array','一枚弯曲的叶片，沿圆周重复四十八次。留白在中心汇成一道旋涡。','相邻叶片绕同一圆心旋转 7.5°。蓝色轮廓标出第一枚叶片和它的下一次落点。'],
+['波浪','Wave field','一条波线逐行向下移，相位也随之偏移。波峰靠拢的地方，蓝色渐渐加深。','每行下移 5 个单位，相位增加 0.06 弧度。蓝线标出了相隔二十行的两次采样。'],
+['等高线','Contour lines','从一座偏斜的山峰向外展开。线条挤得越密，坡面越陡。','相邻曲线的高度差相等。每隔十层描出一道蓝线，观察同一方向上的坡度变化。']]
+let page=0,inspect=false
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const path=(n,fn)=>many(n+1,i=>(i?'L':'M')+fn(i/n).map(x=>x.toFixed(2)).join(' '))
+const {PI,cos,sin}=Math
+const ring=r=>path(320,t=>{let a=t*PI*2,d=r+1.3*sin(5*a)+.6*cos(9*a);return [d*cos(a),d*sin(a)]})
+const leaf='M 0 -65 C 80 -89 141 -172 94 -229 C 174 -167 94 -75 0 -65Z'
+const blade=i=>'<path transform="rotate('+i*7.5+')" d="'+leaf+'"/>'
+const wave=i=>path(200,t=>[(t-.5)*540,(i-36)*5+76*sin(t*7.8+i*.06)+15*sin(t*14+i*.06)])
+const contour=i=>path(300,t=>{let a=t*2*PI,r=12+3*i,b=r*(1+.12*cos(a*3+r*.008)+.06*sin(5*a)+.04*sin(8*a+r*.01));return [b*cos(a)+.22*r-42,b*sin(a)*.87-.18*r+26]})
+const lines=(f,num,step,w)=>many(num,i=>'<path stroke-width="'+(i%step?w:2*w)+'" d="'+f(i)+'"/>')
+function draw(){
+const n='0'+(page+1),p=pages[page]
+$('title').textContent=p[0];$('note').textContent=p[inspect?3:2]
+$('folio').textContent='Plate '+n+'　 /　 '+p[1];$('count').textContent=n+'　/　03'
+tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===page))
+$('art').classList.toggle('inspect',inspect);$('mode').setAttribute('aria-pressed',inspect)
+const solid=page===0?many(48,blade):'<g fill="none" stroke="currentColor">'+(page===1?lines(wave,73,8,1.85):lines(contour,72,10,1.8))+'</g>'
+const guide=page===0?blade(0)+blade(1)+'<circle r="65"/><path d="M0 0V-250M0 0L32.63 -247.86M0 -185A185 185 0 0 1 24.15 -183.42"/>':page===1?lines(i=>wave(20+i*20),2,1,1):lines(i=>contour(i*10),8,1,1)
+$('art').innerHTML=`<svg viewBox="0 0 740 640" fill="var(--blue)" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><circle cx="2" cy="2" r="1.1"/></pattern></defs>
+<g transform="translate(366 316)">
+<g fill="none" stroke="#22282b" stroke-width=".7" opacity=".4">
+<path d="M-345 0H344M0 -302V301M-296 232L298 -234M-205 -247V252M205 -248V260M-298 -197H300M-296 197H301"/>
+<circle r="281" stroke-dasharray="2 6"/><path d="${ring(266)}"/>
+<path class="fine" d="M-296 -36V-214H-89M-307 -203H-158V-67M142 230H297V98M204 216H310"/></g>
+<text x="-324" y="246" font-family="Georgia" font-size="183" letter-spacing="-14" fill="none" stroke="var(--blue)">${n}</text>
+<g fill="none" stroke="var(--blue)"><path d="${ring(254)}" stroke-width="1.5"/><path d="${ring(256)}" opacity=".4"/>
+${many(120,i=>'<path transform="rotate('+3*i+')" d="M0 -254v'+(i%10?i%5?5:11:19)+'" stroke-width="'+(i%10?1:2.8)+'"/>')}</g>
+<g class="solid" color="var(--blue)"><circle r="185" cx="38" cy="34" fill="url(#dots)" opacity=".7"/>${solid}</g>
+<g class="guide"><g stroke="var(--blue)" stroke-width="2" fill="none">${guide}</g>
+<text font-family="Consolas" font-size="21" x="45" y="-199">${['360° / 48 = 7.5°','Δφ = 0.06 rad','Δh = 10'][page]}</text></g>
+<path stroke="#22282b" d="M-9 0H9M0 -9V9M-304 -197h12m-6 -6v12M291 197h12m-6 -6v12"/>
+<text x="248" y="-221" font-size="14" font-family="Consolas">FIG. ${n}</text></g></svg>`
+}
+tabs.forEach((b,i)=>b.onclick=()=>{page=i;draw()})
+$('next').onclick=()=>{page=(page+1)%3;draw()}
+$('mode').onclick=()=>{inspect=!inspect;$('art').classList.toggle('inspect',inspect);$('mode').setAttribute('aria-pressed',inspect);$('note').textContent=pages[page][inspect?3:2]}
+draw()
+</script></body></html>

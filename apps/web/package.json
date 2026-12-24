@@ -1,0 +1,22 @@
+{
+  "name": "@astral/web",
+  "version": "1.1.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "@astral/core": "workspace:*",
+    "@astral/generators": "workspace:*",
+    "@astral/renderer": "workspace:*",
+    "@astral/exporters": "workspace:*",
+    "@astral/editor": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.3.0"
+  }
+}
