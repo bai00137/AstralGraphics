@@ -2,7 +2,12 @@
 
 用参数生成图形，用关键帧让它动起来。AstralGraphics 是一款本地运行的视觉素材编辑器，支持浏览器和 Windows 桌面。
 
-**稳定版 1.1.5** · [使用指南](docs/GUIDE.md) · [Windows 构建](apps/desktop/README.md) · [更新记录](CHANGELOG.md) · [版本验收](docs/qa/v1.1.5.md)
+**[下载 Windows x64 便携包](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5-win-x64.zip)** · **[下载离线网页版](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5.html)** · [1.1.5 正式版说明](https://github.com/bai00137/AstralGraphics/releases/tag/v1.1.5)
+
+- **Windows**　完整解压 ZIP，让 `WebView2Loader.dll` 与 `AstralGraphics.exe` 保持同级，双击 EXE 启动。便携包未签名，需要 WebView2 运行时。
+- **离线网页**　下载 HTML 后用浏览器打开即可。移动或替换文件前，请先保存工程。
+
+[SHA-256 校验清单](https://github.com/bai00137/AstralGraphics/releases/download/v1.1.5/AstralGraphics-1.1.5-SHA256.txt) · [使用指南](docs/GUIDE.md) · [Windows 构建](apps/desktop/README.md) · [更新记录](CHANGELOG.md) · [版本验收](docs/qa/v1.1.5.md)
 
 ![AstralGraphics 工作台与预设库](docs/qa/library11.png)
 
@@ -32,8 +37,6 @@ pnpm dev
 | 构建 Web 版     | `pnpm build`         | 输出到 `apps/web/dist/`                                              |
 | 构建 Windows 版 | `pnpm build:desktop` | 需先配置 [Rust 和 Windows 构建工具](apps/desktop/README.md#源码构建) |
 | 检查代码        | `pnpm check`         | 检查格式、Lint、类型，运行单元测试和 Web 构建                        |
-
-源码仓库不包含预编译应用。Windows 桌面版运行时需要 WebView2。移动离线页面或清理浏览器数据前，请手动保存工程。
 
 ## 继续探索
 
